@@ -3195,6 +3195,9 @@ function progressDaily(p,event,amount=1){
  async function equipCosmetic(kind,itemId){try{const d=await api("/api/equip-cosmetic",{method:"POST",body:JSON.stringify({id:S.id,kind,itemId})});applyServerProfile(d.profile)}catch(e){alert(e.message||"Не удалось выбрать оформление")}}
  async function initPayments(){}
  async function buyPremium(){}
+ function applyCosmetics(){document.body.dataset.diceSkin=S.equippedDice||"dice_ivory";window.refreshPartisBoard?.()}
+ function avatarChoiceButton(a){const b=document.createElement("button");b.type="button";b.className="avatarChoice"+(S.avatar===a.id?" selected":"");b.title=uiText(a.name);b.innerHTML=`<span>${a.emoji}</span><small>${uiText(a.name)}</small>`;b.onclick=()=>setAvatar(a.id);return b}
+ 
  async function saveProfileName(){
  const input=document.querySelector("#profileNameInput"),hint=document.querySelector("#profileNameHint");
  const name=String(input?.value||"").replace(/[<>\u0000-\u001f]/g,"").trim().replace(/\s+/g," ").slice(0,24);
