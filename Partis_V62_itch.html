@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Partis — Партис | itch.io Edition</title><style>
+<title>Partis V62.1 — itch.io</title><style>
 
 *{box-sizing:border-box}:root{--wood:#d3a66b;--paper:#efd6a7;--ink:#3a2416}
 body{margin:0;background:radial-gradient(circle at top,#61462f,#21160f 65%);font-family:Arial,sans-serif;color:var(--ink)}
@@ -2756,6 +2756,21 @@ window.MONDAVOSHKA_CLUB_LICENSED = false;
  };
  const S={id:null,friendCode:"",name:"Игрок",rating:0,balance:0,wins:0,games:0,winStreak:0,bestWinStreak:0,daily:null,owned:["default"],equipped:"default",avatar:"animal:tiger",ownedTables:["table_classic"],equippedTable:"table_classic",ownedDice:["dice_ivory"],equippedDice:"dice_ivory",achievements:[],authorized:false,player:null,payments:null,catalog:new Map()};
  let leaderboardDebounce=null;
+ let pendingName=null, pendingNameRequest=null;
+ const pendingNameKey=()=>`partis-pending-name:${S.id||""}`;
+ function readPendingName(){try{return localStorage.getItem(pendingNameKey())||null}catch{return null}}
+ function storePendingName(name){pendingName=name;try{if(name)localStorage.setItem(pendingNameKey(),name);else localStorage.removeItem(pendingNameKey());return true}catch{return false}}
+ function nameStatus(ru,sah){const hint=document.querySelector("#profileNameHint");if(hint)hint.textContent=window.PartisI18n?.language==="sah"?sah:ru}
+ function isNetworkError(e){return e?.name==="TypeError"||e?.name==="AbortError"}
+ async function requestName(name){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{return await api("/api/update-name",{method:"POST",body:JSON.stringify({id:S.id,name}),signal:c.signal})}finally{clearTimeout(t)}}
+ async function flushPendingName(){
+   if(!pendingName)return true;
+   if(pendingNameRequest)return pendingNameRequest;
+   const name=pendingName;
+   pendingNameRequest=(async()=>{try{const d=await requestName(name);if(pendingName!==name)return false;storePendingName(null);if(d.profile)applyServerProfile(d.profile,false);else S.name=name;saveFallback();renderProfile();if(document.querySelector("#profileModal")?.classList.contains("show"))renderProfileModal();nameStatus("Имя сохранено на сервере.","Аат сервергэ харысталынна.");return true}catch(e){console.warn("Pending name sync:",e);return false}finally{pendingNameRequest=null}})();
+   return pendingNameRequest;
+ }
+
  const achievementPending=new Set();
  const SOCIAL={friends:[],recent:[],invites:[],pollTimer:null};
 
@@ -2768,7 +2783,7 @@ window.MONDAVOSHKA_CLUB_LICENSED = false;
  async function waitSdk(){return null}
  async function api(path,opts={}){const res=await fetch(serverBase()+path,{...opts,headers:{"content-type":"application/json",...(opts.headers||{})}});if(!res.ok){let msg=await res.text();try{msg=JSON.parse(msg).error||msg}catch{}throw new Error(msg||`HTTP ${res.status}`)}return res.json()}
  async function syncServer(){try{const p=await api("/api/sync-profile",{method:"POST",body:JSON.stringify(snapshot())});applyServerProfile(p.profile||p,false)}catch(e){console.warn("Profile sync failed",e)}}
- function applyServerProfile(p,persist=true){if(!p)return;if(p.friendCode)S.friendCode=String(p.friendCode);S.rating=Math.max(0,+p.rating||0);S.balance=Math.max(0,+p.balance||0);S.wins=Math.max(0,+p.wins||0);S.games=Math.max(0,+p.games||0);S.winStreak=Math.max(0,+p.winStreak||0);S.bestWinStreak=Math.max(S.winStreak,+p.bestWinStreak||0);if(p.daily)S.daily=p.daily;if(Array.isArray(p.owned))S.owned=[...new Set(["default",...p.owned])];if(p.equipped)S.equipped=p.equipped;if(p.name)S.name=String(p.name).slice(0,24);if(p.avatar)S.avatar=p.avatar;if(Array.isArray(p.ownedTables))S.ownedTables=[...new Set(["table_classic",...p.ownedTables])];if(p.equippedTable)S.equippedTable=p.equippedTable;if(Array.isArray(p.ownedDice))S.ownedDice=[...new Set(["dice_ivory",...p.ownedDice])];if(p.equippedDice)S.equippedDice=p.equippedDice;if(Array.isArray(p.achievements))S.achievements=[...new Set(p.achievements)];saveFallback();
+ function applyServerProfile(p,persist=true){if(!p)return;if(p.friendCode)S.friendCode=String(p.friendCode);S.rating=Math.max(0,+p.rating||0);S.balance=Math.max(0,+p.balance||0);S.wins=Math.max(0,+p.wins||0);S.games=Math.max(0,+p.games||0);S.winStreak=Math.max(0,+p.winStreak||0);S.bestWinStreak=Math.max(S.winStreak,+p.bestWinStreak||0);if(p.daily)S.daily=p.daily;if(Array.isArray(p.owned))S.owned=[...new Set(["default",...p.owned])];if(p.equipped)S.equipped=p.equipped;if(pendingName)S.name=pendingName;else if(p.name)S.name=String(p.name).slice(0,24);if(p.avatar)S.avatar=p.avatar;if(Array.isArray(p.ownedTables))S.ownedTables=[...new Set(["table_classic",...p.ownedTables])];if(p.equippedTable)S.equippedTable=p.equippedTable;if(Array.isArray(p.ownedDice))S.ownedDice=[...new Set(["dice_ivory",...p.ownedDice])];if(p.equippedDice)S.equippedDice=p.equippedDice;if(Array.isArray(p.achievements))S.achievements=[...new Set(p.achievements)];saveFallback();
    renderProfile();
    if(document.querySelector("#shopModal")?.classList.contains("show"))renderShop();
    if(document.querySelector("#profileModal")?.classList.contains("show"))renderProfileModal();
@@ -2777,7 +2792,7 @@ window.MONDAVOSHKA_CLUB_LICENSED = false;
    if(persist)persistYandex();
    setTimeout(checkProfileAchievements,0)}
  async function persistYandex(){if(!S.player)return;try{await S.player.setStats({rating:S.rating,pointsBalance:S.balance,wins:S.wins,games:S.games})}catch{}try{await S.player.setData({partisName:S.name,ownedSkins:S.owned,equippedSkin:S.equipped,partisAvatar:S.avatar,partisOwnedTables:S.ownedTables,partisTable:S.equippedTable,partisOwnedDice:S.ownedDice,partisDice:S.equippedDice,partisAchievements:S.achievements,partisWinStreak:S.winStreak,partisBestWinStreak:S.bestWinStreak},true)}catch{}if(S.authorized&&window.ysdk?.leaderboards){clearTimeout(leaderboardDebounce);leaderboardDebounce=setTimeout(async()=>{try{const ok=await window.ysdk.isAvailableMethod?.("leaderboards.setScore");if(ok!==false)await window.ysdk.leaderboards.setScore("rating",S.rating)}catch{}},1200)}}
- async function initPlayer(){loadFallback();S.id=fallbackId();const hadLocalName=S.name&&S.name!=="Игрок";const ysdk=await waitSdk();if(ysdk){try{const p=await ysdk.getPlayer();S.player=p;S.id=cleanId(p.getUniqueID?.()||S.id)||S.id;S.authorized=!!p.isAuthorized?.();const nm=String(p.getName?.()||"").trim();if(!hadLocalName&&S.authorized&&nm&&nm!=="unauthorized")S.name=nm.slice(0,24);try{const stats=await p.getStats(["rating","pointsBalance","wins","games"]);S.rating=Math.max(S.rating,+stats.rating||0);S.balance=Math.max(S.balance,+stats.pointsBalance||0);S.wins=Math.max(S.wins,+stats.wins||0);S.games=Math.max(S.games,+stats.games||0)}catch{}try{const data=await p.getData(["partisName","ownedSkins","equippedSkin","partisAvatar","partisOwnedTables","partisTable","partisOwnedDice","partisDice","partisAchievements","partisWinStreak","partisBestWinStreak"]);if(data.partisName)S.name=String(data.partisName).trim().slice(0,24)||S.name;if(Array.isArray(data.ownedSkins))S.owned=[...new Set(["default",...data.ownedSkins])];if(data.equippedSkin)S.equipped=data.equippedSkin;if(data.partisAvatar)S.avatar=data.partisAvatar;if(Array.isArray(data.partisOwnedTables))S.ownedTables=[...new Set(["table_classic",...data.partisOwnedTables])];if(data.partisTable)S.equippedTable=data.partisTable;if(Array.isArray(data.partisOwnedDice))S.ownedDice=[...new Set(["dice_ivory",...data.partisOwnedDice])];if(data.partisDice)S.equippedDice=data.partisDice;if(Array.isArray(data.partisAchievements))S.achievements=[...new Set(data.partisAchievements)];if(data.partisWinStreak!=null)S.winStreak=Math.max(S.winStreak,+data.partisWinStreak||0);if(data.partisBestWinStreak!=null)S.bestWinStreak=Math.max(S.bestWinStreak,+data.partisBestWinStreak||0)}catch{}}catch(e){console.warn("Yandex player unavailable",e)}}await syncServer();await claimStoredAchievementRewards();renderProfile();renderShop();renderProfileModal();renderDaily();loadDaily();loadLeaderboard();await loadSocial();startInvitePolling();initPayments();applyCosmetics();checkProfileAchievements()}
+ async function initPlayer(){loadFallback();S.id=fallbackId();pendingName=readPendingName();if(pendingName)S.name=pendingName;const hadLocalName=S.name&&S.name!=="Игрок";const ysdk=await waitSdk();if(ysdk){try{const p=await ysdk.getPlayer();S.player=p;S.id=cleanId(p.getUniqueID?.()||S.id)||S.id;S.authorized=!!p.isAuthorized?.();const nm=String(p.getName?.()||"").trim();if(!hadLocalName&&S.authorized&&nm&&nm!=="unauthorized")S.name=nm.slice(0,24);try{const stats=await p.getStats(["rating","pointsBalance","wins","games"]);S.rating=Math.max(S.rating,+stats.rating||0);S.balance=Math.max(S.balance,+stats.pointsBalance||0);S.wins=Math.max(S.wins,+stats.wins||0);S.games=Math.max(S.games,+stats.games||0)}catch{}try{const data=await p.getData(["partisName","ownedSkins","equippedSkin","partisAvatar","partisOwnedTables","partisTable","partisOwnedDice","partisDice","partisAchievements","partisWinStreak","partisBestWinStreak"]);if(data.partisName)S.name=String(data.partisName).trim().slice(0,24)||S.name;if(Array.isArray(data.ownedSkins))S.owned=[...new Set(["default",...data.ownedSkins])];if(data.equippedSkin)S.equipped=data.equippedSkin;if(data.partisAvatar)S.avatar=data.partisAvatar;if(Array.isArray(data.partisOwnedTables))S.ownedTables=[...new Set(["table_classic",...data.partisOwnedTables])];if(data.partisTable)S.equippedTable=data.partisTable;if(Array.isArray(data.partisOwnedDice))S.ownedDice=[...new Set(["dice_ivory",...data.partisOwnedDice])];if(data.partisDice)S.equippedDice=data.partisDice;if(Array.isArray(data.partisAchievements))S.achievements=[...new Set(data.partisAchievements)];if(data.partisWinStreak!=null)S.winStreak=Math.max(S.winStreak,+data.partisWinStreak||0);if(data.partisBestWinStreak!=null)S.bestWinStreak=Math.max(S.bestWinStreak,+data.partisBestWinStreak||0)}catch{}}catch(e){console.warn("Yandex player unavailable",e)}}await flushPendingName();await syncServer();await claimStoredAchievementRewards();renderProfile();renderShop();renderProfileModal();renderDaily();loadDaily();loadLeaderboard();await loadSocial();startInvitePolling();initPayments();applyCosmetics();checkProfileAchievements()}
  function publicProfile(){return {id:S.id,name:S.name,skinId:S.equipped,rating:S.rating,avatar:S.avatar}}
  function getSkin(id){return SKINS.find(s=>s.id===id)||COUNTRY_SKINS.find(s=>s.id===id)||CLUB_PRODUCTS.find(x=>x.skinId===id)||SKINS[0]}
  function skinVisual(id){const s=SKINS.find(x=>x.id===id);if(s)return {color:s.color,name:s.name};const country=COUNTRY_SKINS.find(x=>x.id===id);if(country)return {color:country.color,name:country.name,flag:country.flag,emoji:country.emoji};const c=CLUB_PRODUCTS.find(x=>x.skinId===id);if(c)return {name:c.name,...(CLUB_VISUALS[id]||{color:"#bbb",stripe:"#777"})};return {color:null,name:"Классика"}}
@@ -2827,13 +2842,19 @@ window.MONDAVOSHKA_CLUB_LICENSED = false;
    if(name.length>24)name=name.slice(0,24).trim();
    if(btn){btn.disabled=true;btn.textContent=uiText("Сохранение…")}
    try{
-     const d=await api("/api/update-name",{method:"POST",body:JSON.stringify({id:S.id,name})});
+     if(pendingNameRequest)await pendingNameRequest;
+     const d=await requestName(name);
+     storePendingName(null);
      if(d.profile)applyServerProfile(d.profile,false);
      else S.name=name;
      saveFallback();renderProfile();renderProfileModal();persistYandex();
      if(hint)hint.textContent=uiText("Имя сохранено. Оно будет использоваться во всех новых партиях.");
    }catch(e){
-     if(hint)hint.textContent=e.message||uiText("Не удалось сохранить имя.");
+     if(isNetworkError(e)){
+       const persisted=storePendingName(name);S.name=name;saveFallback();renderProfile();renderProfileModal();
+       if(persisted)nameStatus("Имя сохранено на устройстве. Сервер недоступен; синхронизация повторится автоматически.","Аат бу тэрилгэ харысталынна. Сервер баар буоллаҕына ыытыллыа.");
+       else nameStatus("Имя сохранено только до закрытия игры. Сервер и постоянное хранилище недоступны.","Аат билиҥҥи оонньууга эрэ харысталынна. Сервер кыайан холбоммот.");
+     }else if(hint)hint.textContent=e.message||uiText("Не удалось сохранить имя.");
    }finally{
      if(btn){btn.disabled=false;btn.textContent=uiText("Сохранить")}
    }
@@ -2998,7 +3019,7 @@ window.MONDAVOSHKA_CLUB_LICENSED = false;
  }
  function startInvitePolling(){
    clearInterval(SOCIAL.pollTimer);loadInvites();
-   SOCIAL.pollTimer=setInterval(()=>{if(!document.hidden&&!window.MondavoshkaOnline?.active)loadInvites()},9000);
+   SOCIAL.pollTimer=setInterval(()=>{if(!document.hidden&&!window.MondavoshkaOnline?.active){if(pendingName)flushPendingName();loadInvites()}},9000);
  }
 
  function renderProfileModal(){paintAvatar(document.querySelector("#profileModalAvatar"),S.avatar);const n=document.querySelector("#profileModalName"),r=document.querySelector("#profileModalRating"),w=document.querySelector("#profileModalWins"),g=document.querySelector("#profileModalGames"),st=document.querySelector("#profileModalStreak"),best=document.querySelector("#profileBestStreak"),nameInput=document.querySelector("#profileNameInput");if(n)n.textContent=S.name==="Игрок"?uiText("Игрок"):S.name;if(nameInput&&document.activeElement!==nameInput)nameInput.value=S.name==="Игрок"?"":S.name;if(r)r.textContent=S.rating;if(w)w.textContent=S.wins;if(g)g.textContent=S.games;if(st)st.textContent=S.winStreak||0;if(best)best.textContent=uiText(`Лучшая серия: ${S.bestWinStreak||0}`);const cc=document.querySelector("#profileCurrentCosmetics");if(cc){const t=TABLES.find(x=>x.id===S.equippedTable)?.name||"Классический";const d=DICE.find(x=>x.id===S.equippedDice)?.name||"Слоновая кость";cc.textContent=window.PartisI18n?.language==="sah"?`Остуол: ${uiText(t)} · Кубиктар: ${uiText(d)}`:`Стол: ${t} · Кубики: ${d}`}const choices=document.querySelector("#avatarChoices");if(choices){choices.innerHTML="";AVATARS.forEach(a=>choices.appendChild(avatarChoiceButton(a)))}const ag=document.querySelector("#achievementGrid");if(ag){ag.innerHTML="";ACHIEVEMENTS.forEach(a=>{const unlocked=S.achievements.includes(a.id);const d=document.createElement("div");d.className="achievementCard"+(unlocked?" unlocked":" locked");d.innerHTML=`<span>${unlocked?a.icon:"🔒"}</span><div><b></b><small></small></div>`;d.querySelector("b").textContent=uiText(a.name);d.querySelector("small").textContent=uiText(a.text);const rw=document.createElement("em");rw.className="achievementReward";rw.textContent=`+${a.reward||0} 💰`;d.querySelector("div").appendChild(rw);ag.appendChild(d)})}renderFriendIdentity();renderSocial()}
@@ -3123,7 +3144,7 @@ window.MONDAVOSHKA_CLUB_LICENSED = false;
    if(document.querySelector("#dailyModal")?.classList.contains("show"))renderDaily();
    if(document.querySelector("#shopModal")?.classList.contains("show"))renderShop();
  }
- window.MondavoshkaProfile={state:S,skins:SKINS,countrySkins:COUNTRY_SKINS,clubProducts:CLUB_PRODUCTS,tables:TABLES,dice:DICE,achievements:ACHIEVEMENTS,publicProfile,skinVisual,tableVisual,diceVisual,avatarInfo,paintAvatar,applyServerProfile,awardFromServer,dailyAwardFromServer,loadLeaderboard,loadDaily,reportDaily,reportLocalMatch,unlockAchievement,renderProfileModal,renderAllLocalized,loadSocial,addFriend,removeFriend,sendFriendInvite,findFriend,isFriend,renderLobbyFriends,get social(){return SOCIAL},get equippedSkin(){return S.equipped},get equippedTable(){return S.equippedTable},get equippedDice(){return S.equippedDice},get avatar(){return S.avatar},get id(){return S.id},get name(){return S.name}};
+ window.MondavoshkaProfile={flushPendingName,state:S,skins:SKINS,countrySkins:COUNTRY_SKINS,clubProducts:CLUB_PRODUCTS,tables:TABLES,dice:DICE,achievements:ACHIEVEMENTS,publicProfile,skinVisual,tableVisual,diceVisual,avatarInfo,paintAvatar,applyServerProfile,awardFromServer,dailyAwardFromServer,loadLeaderboard,loadDaily,reportDaily,reportLocalMatch,unlockAchievement,renderProfileModal,renderAllLocalized,loadSocial,addFriend,removeFriend,sendFriendInvite,findFriend,isFriend,renderLobbyFriends,get social(){return SOCIAL},get equippedSkin(){return S.equipped},get equippedTable(){return S.equippedTable},get equippedDice(){return S.equippedDice},get avatar(){return S.avatar},get id(){return S.id},get name(){return S.name}};
  initPlayer();
 })();
 
@@ -6164,7 +6185,7 @@ window.refreshPartisBoard=()=>{try{if(g)drawBoard()}catch(e){console.warn("Parti
    setErr("#createOnlineError","");S.matchMode="room";
    S.name=profileName();
    S.timerEnabled=document.querySelector("#createTimerMode")?.value!=="off";
-   try{await connect();send({type:"create_room",name:S.name,timerEnabled:S.timerEnabled,...profilePayload()})}
+   try{if(window.MondavoshkaProfile?.flushPendingName&&!(await window.MondavoshkaProfile.flushPendingName()))throw new Error("Сервер профилей недоступен. Попробуйте позже");S.name=profileName();await connect();send({type:"create_room",name:S.name,timerEnabled:S.timerEnabled,...profilePayload()})}
    catch(e){setErr("#createOnlineError",`${e.message}. Проверьте адрес онлайн-сервера.`)}
  }
  async function joinRoom(){
@@ -6172,7 +6193,7 @@ window.refreshPartisBoard=()=>{try{if(g)drawBoard()}catch(e){console.warn("Parti
    S.name=profileName();
    const code=normalizeCode(document.querySelector("#roomCode")?.value);
    if(code.length!==6){setErr("#joinOnlineError","Введите 6-значный код комнаты.");return}
-   try{await connect();send({type:"join_room",code,name:S.name,...profilePayload()})}
+   try{if(window.MondavoshkaProfile?.flushPendingName&&!(await window.MondavoshkaProfile.flushPendingName()))throw new Error("Сервер профилей недоступен. Попробуйте позже");S.name=profileName();await connect();send({type:"join_room",code,name:S.name,...profilePayload()})}
    catch(e){setErr("#joinOnlineError",`${e.message}. Проверьте адрес онлайн-сервера.`)}
  }
  async function joinInvite(code){
@@ -6203,7 +6224,7 @@ window.refreshPartisBoard=()=>{try{if(g)drawBoard()}catch(e){console.warn("Parti
    S.randomSize=Math.max(2,Math.min(4,Number(document.querySelector("#randomPlayerCount")?.value)||2));
    S.timerEnabled=document.querySelector("#randomTimerMode")?.value!=="off";
    S.matchMode="random";setRandomForm(true);setRandomStatus("Подключаемся к серверу…",true);
-   try{await connect();send({type:"random_queue",name:S.name,size:S.randomSize,timerEnabled:S.timerEnabled,...profilePayload()});setRandomStatus(S.timerEnabled?"Ищем соперников с таймером 25 секунд…":"Ищем соперников без таймера…",true)}
+   try{if(window.MondavoshkaProfile?.flushPendingName&&!(await window.MondavoshkaProfile.flushPendingName()))throw new Error("Сервер профилей недоступен. Попробуйте позже");S.name=profileName();await connect();send({type:"random_queue",name:S.name,size:S.randomSize,timerEnabled:S.timerEnabled,...profilePayload()});setRandomStatus(S.timerEnabled?"Ищем соперников с таймером 25 секунд…":"Ищем соперников без таймера…",true)}
    catch(e){setRandomForm(false);setRandomStatus("");setErr("#randomOnlineError",`${e.message}. Проверьте адрес онлайн-сервера.`)}
  }
  function cancelRandom(showMenu=false){
