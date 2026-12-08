@@ -1495,3 +1495,277 @@ body[data-dice-skin="dice_ruby"] .die{background:linear-gradient(145deg,#ff8791,
   .profileNameEditRow{grid-template-columns:1fr}
   .profileNameEditRow button{width:100%}
 }
+
+
+/* ==========================================================
+   PARTIS V63 — Golden Wood / brand identity
+   Pure CSS; no external assets, no changes to game logic.
+   ========================================================== */
+:root{
+ --p-ivory:#fff0d4;--p-muted:#ddba91;--p-gold:#e5ad53;
+ --p-bright:#ffe2a1;--p-dark:#241108;--p-panel:#3d1c10;
+ --p-border:#ad7138;--p-red:#8c2923;
+ --p-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='96' viewBox='0 0 260 96'%3E%3Cg fill='none' stroke='%23df9a54' stroke-opacity='.075' stroke-width='1'%3E%3Cpath d='M-10 8 Q60 -4 131 10 T270 8 M-10 19 Q60 9 131 20 T270 19 M-10 30 Q80 17 140 32 T270 29 M-10 43 Q65 32 131 43 T270 43 M-10 54 Q60 45 131 56 T270 54 M-10 69 Q60 55 131 69 T270 69 M-10 82 Q80 70 140 82 T270 82 M-10 93 Q60 83 131 94 T270 93'/%3E%3C/g%3E%3C/svg%3E");
+ --p-ornament:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='26' viewBox='0 0 160 26'%3E%3Cg fill='none' stroke='%23d7a353' stroke-width='1.5'%3E%3Cpath d='M0 13H52L60 5L68 13L60 21L52 13 M92 13L100 5L108 13L100 21L92 13H68 M108 13H160'/%3E%3Cpath d='M80 1L92 13L80 25L68 13Z'/%3E%3Cpath d='M80 7L86 13L80 19L74 13Z' fill='%23e3ad52'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* Wooden frames with warm brass inlay and quiet parchment typography. */
+body{background:radial-gradient(ellipse at 50% 0%,#62402a 0%,#27150e 52%,#130b07 100%)}
+.app>header{
+ background-image:var(--p-grain),linear-gradient(180deg,#663315,#34190e);
+ border:2px solid #ad7138;color:var(--p-ivory);
+ box-shadow:inset 0 0 0 2px #4e2916,inset 0 1px 0 #f1c47d,0 5px 16px #0006;
+}
+.app>header h1{color:#ffe0a0;text-shadow:0 2px #804412,0 3px 4px #0009}
+.app>header p{color:#e4c49e}
+.boardbox{border-color:#a66a36;box-shadow:0 0 0 2px #422216,0 12px 30px #0008}
+.app main>aside>.card{
+ background-image:var(--p-grain),linear-gradient(165deg,#542a18,#35180e);
+ color:var(--p-ivory);border:1px solid #a56d39;border-radius:12px;
+ box-shadow:inset 0 1px 0 #e7b66c45,0 3px 9px #0004;
+}
+.app main>aside>.card .turnOrder{color:#392418}
+.app main>aside>.card .clockwise{color:var(--p-ivory)}
+.app main>aside>.card #status{color:inherit}
+.app #roll{background:linear-gradient(#ffe49b,#e0a13c 60%,#b86b18);border-color:#efc674;color:#321b0d;box-shadow:inset 0 1px #fff3bb,0 3px 0 #67340e}
+.app .die{border-color:#aa743e;background:linear-gradient(#79502e,#3b2114)}
+.app .die span{color:#211915}
+.modal{background:rgba(13,7,4,.79)}
+#mainMenu{background:radial-gradient(ellipse at 50% 35%,#3e2012e8,#100805f7 85%)}
+.modal>.dialog{
+ color:var(--p-ivory);
+ background-image:var(--p-grain),radial-gradient(ellipse at 50% 0%,#713a20 0%,transparent 60%),linear-gradient(160deg,#4c2616,#251109);
+ border:2px solid #bd8546;border-radius:22px;
+ box-shadow:inset 0 0 0 4px #31170d,inset 0 0 0 5px #986033,0 16px 48px #0009;
+ scrollbar-color:#a77843 #30180e;
+}
+.modal>.dialog h2,.modal>.dialog h3{color:#ffe1a5}
+.modal>.dialog h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:.3px;text-shadow:0 2px 2px #1a0907}
+.modal>.dialog p,.modal>.dialog small{line-height:1.4}
+.modal>.dialog button,.app>header button{
+ color:#ffe9c2;background-image:var(--p-grain),linear-gradient(#75411f,#47210f);
+ border:1px solid #bb8548;border-radius:10px;
+ box-shadow:inset 0 1px 0 #e9b4706b,0 3px 0 #281007;
+}
+.modal>.dialog button:not(:disabled):hover,.app>header button:not(:disabled):hover{background-color:#895126;filter:brightness(1.13)}
+.modal>.dialog button:focus-visible,.modal>.dialog input:focus-visible,.modal>.dialog select:focus-visible{outline:2px solid #ffe4a0;outline-offset:3px}
+.modal>.dialog input:not([type=checkbox]):not([type=radio]):not([type=file]),.modal>.dialog select{
+ background:#24150e;color:#ffe9c2;border:1px solid #956134;border-radius:9px;padding:10px;
+}
+.modal>.dialog input::placeholder{color:#d2ae87}
+.modal>.dialog select option{background:#402318;color:#ffe9c2}
+.modal>.dialog .hubBack{font-size:13px;white-space:nowrap;min-height:40px}
+.modalTitleRow{padding-bottom:12px;border-bottom:1px solid #b7844c66;margin-bottom:14px}
+.modalTitleRow h2{font-size:clamp(23px,3vw,34px);margin:0 0 4px}
+.modalTitleRow p{color:var(--p-muted);margin:0;font-size:13px}
+
+/* Main menu: a prominent engraved brand and five real play modes. */
+#mainMenu .hubDialog{width:min(1120px,96vw);max-width:1120px;padding:26px 30px;max-height:94vh;overflow:auto;text-align:left}
+#mainMenu .hubHeader{
+ display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;
+ border:0;padding:0 0 18px;margin:0 0 18px;
+ border-bottom:1px solid #c08a4d75;
+}
+#mainMenu .hubHeader>div:first-child{position:relative;text-align:center;padding:8px 10px 20px}
+.menuLogo{
+ color:#ffe1a1;font:900 clamp(46px,6.6vw,88px)/1 Georgia,"Times New Roman",serif;
+ letter-spacing:.075em;text-shadow:0 2px #9f571d,0 4px #6b2e0e,0 6px 12px #100604;
+ margin:7px 0 9px;
+}
+.menuLogo::before,.menuLogo::after{content:"";display:block;width:min(180px,65%);height:22px;margin:0 auto 6px;background:var(--p-ornament) center/contain no-repeat;opacity:.92}
+.menuLogo::after{margin:9px auto 0;height:18px}
+.menuSubtitle{font:700 13px/1.5 Arial,sans-serif;color:#e6c19a;margin:5px 0 0;letter-spacing:.1px}
+#mainMenu .profilePanel{
+ min-width:0;align-self:center;display:grid;grid-template-columns:auto minmax(0,1fr);
+ gap:10px;padding:14px;border:1px solid #b47d40;border-radius:15px;
+ background-image:var(--p-grain),linear-gradient(145deg,#502b19,#2a130c);color:var(--p-ivory);
+ box-shadow:inset 0 1px #dca35b4d;
+}
+#mainMenu .profileAvatarButton{
+ width:68px;height:68px;border:3px solid #d5a25c;border-radius:50%;
+ background-color:#351c0f;box-shadow:0 3px 8px #0008,inset 0 0 0 2px #6c3e1f;
+}
+#mainMenu .profileAvatarButton span{font-size:39px}
+#mainMenu .profileInfo b{font:700 21px Georgia,serif;color:#ffe1a5;overflow-wrap:anywhere}
+#mainMenu .profileInfo small{font-size:11px;color:#edcfac;line-height:1.6}
+#mainMenu .profileInfo strong{color:#ffdc91}
+#mainMenu .profilePanelActions{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:7px}
+#mainMenu .profilePanelActions button{font-size:12px;min-height:38px}
+#mainMenu .hubBody{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:22px;align-items:start}
+#mainMenu .mainMenuButtons{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-content:start}
+#mainMenu .mainMenuButtons button{
+ position:relative;min-width:0;min-height:88px;padding:12px;display:grid;grid-template-columns:46px minmax(0,1fr);
+ gap:10px;text-align:left;line-height:1.2;font-size:16px;border:1px solid #c58a43;border-radius:13px;
+ background-image:var(--p-grain),linear-gradient(180deg,#77411d,#47200f);
+ box-shadow:inset 0 1px 0 #ffcd8b75,inset 0 0 0 2px #47200f,0 4px 0 #251005,0 6px 10px #0004;
+}
+#mainMenu .mainMenuButtons .featuredMode{
+ grid-column:1/-1;min-height:105px;border:2px solid #fff0b0;
+ background:linear-gradient(180deg,#fff1ad 0%,#f6c65f 30%,#e0a039 65%,#ad5d13 100%);
+ color:#3e210b;box-shadow:inset 0 0 0 2px #d08c29,0 4px 0 #7b3b0d,0 0 20px #ecac3f44;
+ font-size:clamp(20px,2.4vw,27px);
+}
+#mainMenu .mainMenuButtons button small{color:#60380d;opacity:1;font-size:12px;margin-top:3px}
+#mainMenu .menuNum{
+ width:44px;height:44px;border-radius:12px;background:linear-gradient(#b07839,#64330f);
+ color:#fff1c8;border:1px solid #daa458;font-size:24px;
+ box-shadow:inset 0 1px #ffe2a67a,0 2px 4px #0004;
+}
+#mainMenu .featuredMode .menuNum{background:#75400e;color:#ffe6a3;border-color:#fff1af;width:46px;height:46px}
+#mainMenu .hubSide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#mainMenu .hubLanguage,#mainMenu .hubRules{grid-column:1/-1}
+#mainMenu .hubFeature,#mainMenu .hubRules,#mainMenu .hubLanguage{
+ color:var(--p-ivory);background-image:var(--p-grain),linear-gradient(155deg,#542c18,#32180e);
+ border:1px solid #a97640;border-radius:12px;box-shadow:inset 0 1px #ffd79a26;padding:11px;text-align:left;min-width:0;
+}
+#mainMenu .hubFeature b{font-size:14px;color:#ffdfa4;line-height:1.25}
+#mainMenu .hubFeature span,#mainMenu .hubRules span{color:#dfc4a4;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+#mainMenu .hubRules b{color:#ffd697;font-size:13px}
+#mainMenu .hubLanguage small{color:#d5b38f;opacity:1}
+#mainMenu .hubLanguageTop span{color:#f0ca95;opacity:1}
+#mainMenu .friendInviteBanner,#mainMenu .resumeGameBanner{background:#38241a;color:#fff0d4;border-color:#bc8b50}
+
+/* Profile: showcase the real avatar and stats, not fabricated progression. */
+#profileModal .profileDialog{width:min(1290px,96vw)!important;max-width:1290px!important;padding:20px!important;max-height:94vh!important}
+#profileModal .profileDesktopLayout{grid-template-columns:minmax(290px,345px) minmax(0,1fr);gap:17px}
+#profileModal .profileLeftPane{max-height:100%;overflow:auto;scrollbar-width:thin;padding-right:2px}
+#profileModal .profileHero{
+ display:flex;flex-direction:column;align-items:center;text-align:center;
+ padding:17px 13px 15px;border:1px solid #b98043;border-radius:16px;
+ background-image:var(--p-grain),radial-gradient(ellipse at 50% 12%,#a05a2a55,transparent 58%),linear-gradient(#552a16,#2e140a);
+ box-shadow:inset 0 0 0 2px #401f10;
+}
+#profileModal .profileModalAvatar{width:120px;height:120px;min-width:120px;border:4px solid #e3b46b;background-color:#52301e;box-shadow:0 0 0 2px #77471f,0 4px 12px #0008}
+#profileModal .profileModalAvatar span{font-size:70px}
+#profileModal .profileHero>div:last-child{width:100%}
+#profileModal #profileModalName{font:700 28px Georgia,serif;color:#ffe0a1;margin:8px 0;overflow-wrap:anywhere}
+#profileModal .profileHero small{color:#e0bb90;font-size:11px}
+#profileModal .profileMetrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}
+#profileModal .profileMetrics>div{background:linear-gradient(#6f3a1c,#3a1b0c);border:1px solid #aa7239;border-radius:9px;padding:8px 4px;display:grid;gap:2px}
+#profileModal .profileMetrics small{font-size:11px;margin:0}
+#profileModal .profileMetrics b{font-size:23px;color:#ffe3a2;font-variant-numeric:tabular-nums}
+#profileModal .profileSection{border:1px solid #aa713e;background-image:var(--p-grain),linear-gradient(145deg,#542b18,#34180d);box-shadow:inset 0 1px #d09b5844;border-radius:14px;color:#fff0d4;padding:13px}
+#profileModal .profileSection h3{font:700 19px Georgia,serif;color:#ffe0a4;margin-top:0}
+#profileModal .profileRightPane{display:flex;flex-direction:column;gap:11px;padding:0 6px 3px 0}
+#profileModal .profileRightPane>.profileSection{margin:0}
+#profileModal .profileRightPane>.profileSection:last-child{order:-1}
+#profileModal .profileRightPane .achievementGrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+#profileModal .avatarChoice{background:radial-gradient(ellipse at top,#84512b,#3e1e10);border:1px solid #a46d39;color:#ffdda6;min-height:70px}
+#profileModal .avatarChoice.selected{outline:2px solid #ffd47c;box-shadow:0 0 9px #dba34c55}
+#profileModal .avatarChoice span{font-size:36px}
+#profileModal .achievementCard{min-width:0;min-height:94px;display:flex;align-items:center;flex-direction:column;text-align:center;gap:5px;padding:9px 6px;border:1px solid #a6733a;border-radius:12px;background:linear-gradient(155deg,#663218,#37180c);color:var(--p-ivory)}
+#profileModal .achievementCard>span{display:grid;place-items:center;width:45px;height:48px;font-size:26px;background:linear-gradient(145deg,#a66524,#643014);border:2px solid #e0ad5d;border-radius:12px 12px 19px 19px;box-shadow:0 3px 6px #0005}
+#profileModal .achievementCard>div{flex:1;align-items:center;min-width:0;width:100%}
+#profileModal .achievementCard b{font-size:12px;color:#ffe1a4;overflow-wrap:anywhere}
+#profileModal .achievementCard small{font-size:10px;opacity:1;color:#e0bd94}
+#profileModal .achievementCard.unlocked{border-color:#e4b760;box-shadow:inset 0 0 0 1px #dca753,0 2px 8px #dca75322}
+#profileModal .achievementCard.locked{filter:none;opacity:.75;background:#2c1a12;border-color:#765335}
+#profileModal .achievementCard.locked>span{background:#3e322a;border-color:#85705c}
+#profileModal .achievementReward{align-self:center;background:#e4b25c;color:#40210b;font-size:10px;margin-top:4px}
+#profileModal .friendIdentity>div,#profileModal .friendSearchBox,#profileModal .socialCard{
+ background:#321c12;border-color:#926138;color:#ffe8c7;
+}
+#profileModal .friendIdentity small,#profileModal .friendSearchBox>small,#profileModal #profileNameHint{color:#e5c4a0}
+#profileModal .socialFriendCode{color:#e9c79d}
+#profileModal .friendSearchSelf{background:#563921}
+#profileModal .profileRightPane::-webkit-scrollbar-track{background:#30180e}
+#profileModal .profileRightPane::-webkit-scrollbar-thumb{background:#a77843;border:2px solid #30180e}
+
+/* Shop, ranking and daily tasks use the same material palette. */
+#shopModal .skinCard,#ratingModal .ratingRow,#dailyModal .dailyQuestCard{
+ color:var(--p-ivory);background-image:var(--p-grain),linear-gradient(145deg,#5b301c,#35190e);border:1px solid #a87540;
+}
+#shopModal .skinCard.equipped,#ratingModal .ratingRow.me{outline:2px solid #ffd37f;box-shadow:0 0 8px #e6b35a45}
+#shopModal .countryShopNote,#dailyModal .dailyQuestCard small{color:#e0be97}
+#dailyModal .dailyQuestTop strong{color:#ffd785}
+#dailyModal .dailyQuestCard.done{border-color:#d6ba73}
+#ratingModal .ratingPlace{color:#ffd78b}
+#onlineLobbyModal .lobbyPlayer,#onlineLobbyModal .lobbyFriendsInvite,#onlineLobbyModal .lobbyFriendRow{background:#48291b;color:#ffe9c7;border-color:#ad7a45}
+
+/* Real post-match data in a trophy hall. Fireworks remain the original canvas. */
+#victoryModal .victoryDialog{
+ width:min(1120px,96vw)!important;max-width:1120px!important;max-height:94vh!important;
+ padding:20px 24px!important;border:2px solid #e6af61;
+ background-image:var(--p-grain),radial-gradient(ellipse at 50% 0%,#85351f 0%,transparent 62%),linear-gradient(155deg,#4d2114,#251009);
+}
+#victoryModal .victoryCup{position:relative;font-size:64px;line-height:1;margin:5px auto 0;filter:none;text-shadow:0 3px 6px #0008}
+#victoryModal .victoryCup::before,#victoryModal .victoryCup::after{content:"";display:inline-block;width:clamp(38px,12vw,145px);height:22px;vertical-align:middle;background:var(--p-ornament) center/contain no-repeat}
+#victoryModal #victoryTitle{
+ color:#ffe4a5;font:900 clamp(27px,4.4vw,50px)/1.13 Georgia,serif;
+ margin:10px auto 5px;padding:12px 22px;max-width:92%;
+ border:1px solid #d6a45e;border-radius:12px;
+ background:linear-gradient(105deg,#562017,#a63b28 50%,#562017);
+ box-shadow:inset 0 1px #ffd59b70,0 3px 9px #0006;text-shadow:0 2px #6c220d;overflow-wrap:anywhere;
+}
+#victoryModal #victorySubtitle{color:#efd1ac;font-size:14px;font-weight:600;margin:8px 0 15px}
+#victoryModal .postMatchStats h3{color:#ffe1a7;font:700 20px Georgia,serif;margin:12px 0}
+#victoryModal .postStatsGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+#victoryModal .postStatCard{background-image:var(--p-grain),linear-gradient(145deg,#5a2c17,#32170d);color:#fff0d4;border:1px solid #a97440;border-radius:12px;padding:13px}
+#victoryModal .postStatCard.winner{grid-column:1/-1;border:2px solid #f1c877;background:linear-gradient(115deg,#61311a,#802d21 50%,#492017);box-shadow:inset 0 0 0 1px #bd8043,0 0 12px #e4a44933;order:-1}
+#victoryModal .postStatTop b{font-size:16px;color:#ffe2a5}
+#victoryModal .postStatTop small{color:#ead0ae;opacity:1}
+#victoryModal .postStatCard.winner .postStatAvatar{width:66px;height:66px;min-width:66px;border:3px solid #e4b35e}
+#victoryModal .postStatCard.winner .postStatAvatar span{font-size:38px}
+#victoryModal .postStatCard.winner .postStatTop b{font:700 24px Georgia,serif}
+#victoryModal .postTitleBadge{color:#49250d;background:linear-gradient(#ffdf9a,#ce933e);font-weight:900;margin:8px 0}
+#victoryModal .postStatValues{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px}
+#victoryModal .postStatCard.winner .postStatValues{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+#victoryModal .postStatValues span{background:#28150e;color:#fff0d4;border:1px solid #79502d;padding:7px 3px}
+#victoryModal .postStatValues b{color:#ffd78e;font-size:16px}
+#victoryModal .postStatValues small{color:#e0c3a5;opacity:1;font-size:10px;overflow-wrap:anywhere}
+#victoryModal .postMatchFriend{background:#3a2014;color:#fff0d4;border-color:#a97440}
+#victoryModal .victoryActions{position:sticky;bottom:-20px;background:linear-gradient(transparent,#2d150b 32%);padding:15px 0 3px}
+#victoryModal #victoryAgain{order:-1;background:linear-gradient(#fff0ac,#e9b145 60%,#b66a16);color:#3a1d08;border:2px solid #ffe19a;box-shadow:inset 0 1px #fff4c2,0 3px 0 #7e400e;font-size:16px}
+#victoryModal #victoryMenu{font-size:15px}
+/* Compact phone layout and short desktop viewports. No animated background. */
+@media(max-width:850px){
+ #mainMenu .hubDialog{padding:16px;max-height:96vh;max-height:96dvh}
+ #mainMenu .hubHeader{grid-template-columns:1fr;gap:9px;margin-bottom:12px;padding-bottom:12px}
+ #mainMenu .hubHeader>div:first-child{padding:0 3px 5px}
+ #mainMenu .menuLogo{font-size:clamp(40px,11vw,64px);margin:0}
+ #mainMenu .menuLogo::before,#mainMenu .menuLogo::after{height:13px;margin:3px auto}
+ #mainMenu .menuSubtitle{font-size:11px}
+ #mainMenu .profilePanel{padding:9px;grid-template-columns:auto minmax(0,1fr)}
+ #mainMenu .profileAvatarButton{width:49px;height:49px}
+ #mainMenu .profileAvatarButton span{font-size:29px}
+ #mainMenu .profileInfo b{font-size:17px}
+ #mainMenu .hubBody{grid-template-columns:1fr;gap:15px}
+ #mainMenu .mainMenuButtons button{min-height:64px;padding:8px;grid-template-columns:35px minmax(0,1fr);font-size:13px;gap:6px}
+ #mainMenu .mainMenuButtons .featuredMode{min-height:77px;font-size:20px}
+ #mainMenu .menuNum,#mainMenu .featuredMode .menuNum{width:33px;height:33px;font-size:19px;border-radius:9px}
+ #mainMenu .hubSide{gap:7px}
+ #profileModal .profileDialog{width:96vw!important;display:block;overflow:auto!important;padding:13px!important}
+ #profileModal .profileDesktopLayout{display:block;overflow:visible}
+ #profileModal .profileLeftPane,#profileModal .profileRightPane{overflow:visible;max-height:none;padding:0}
+ #profileModal .profileHero{padding:12px}
+ #profileModal .profileModalAvatar{width:90px;height:90px;min-width:90px}
+ #profileModal .profileModalAvatar span{font-size:50px}
+ #profileModal .profileLeftPane .avatarChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #profileModal .profileLeftPane .avatarChoice{width:auto}
+ #profileModal .profileRightPane .achievementGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #profileModal .profileRightPane .socialGrid{grid-template-columns:1fr}
+ #victoryModal .victoryDialog{padding:12px!important}
+ #victoryModal .victoryCup{font-size:48px}
+ #victoryModal .postStatsGrid{grid-template-columns:1fr!important}
+ #victoryModal .postStatCard.winner .postStatValues{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #victoryModal .victoryActions{bottom:-12px}
+}
+@media(min-width:851px) and (max-height:760px){
+ #mainMenu .hubDialog{padding:15px 23px}
+ #mainMenu .hubHeader{margin-bottom:10px;padding-bottom:10px}
+ #mainMenu .menuLogo{font-size:56px}
+ #mainMenu .menuLogo::before,#mainMenu .menuLogo::after{height:13px;margin:3px auto}
+ #mainMenu .mainMenuButtons button{min-height:70px}
+ #mainMenu .mainMenuButtons .featuredMode{min-height:83px}
+ #mainMenu .hubFeature,#mainMenu .hubLanguage,#mainMenu .hubRules{padding:8px}
+}
+@media(max-width:360px){
+ #mainMenu .mainMenuButtons{grid-template-columns:1fr}
+ #mainMenu .hubSide{grid-template-columns:1fr}
+ #profileModal .profileRightPane .achievementGrid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ #mainMenu .mainMenuButtons button{transition:none}
+ #mainMenu .mainMenuButtons button:hover{transform:none}
+}
+/* Do not override dynamic visibility from the original client. */
+.modal [hidden],.app [hidden]{display:none!important}
