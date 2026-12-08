@@ -226,7 +226,9 @@ function activeInvites(profileId){
  pendingInvites.set(id,arr);
  return arr;
 }
-function leaderboard(limit=30){return [...profiles.values()].sort((a,b)=>(b.rating||0)-(a.rating||0)||(b.wins||0)-(a.wins||0)).slice(0,limit).map(pubProfile)}
+function rankedProfiles(){return [...profiles.values()].filter(p=>Number(p.rating)>0).sort((a,b)=>(Number(b.rating)||0)-(Number(a.rating)||0)||(Number(b.wins)||0)-(Number(a.wins)||0)||String(a.id).localeCompare(String(b.id)))}
+function leaderboard(limit=30){return rankedProfiles().slice(0,limit).map(pubProfile)}
+function myRank(id){const ranked=rankedProfiles(),i=ranked.findIndex(p=>p.id===id);return {rank:i<0?null:i+1,total:ranked.length,rating:Math.max(0,Number(profiles.get(id)?.rating)||0)}}
 function verifySignedBlob(signature){
  const key=String(process.env.YANDEX_GAMES_SECRET||"");
  if(!key)throw new Error("YANDEX_GAMES_SECRET не задан на сервере.");
@@ -255,7 +257,7 @@ function processPurchaseData(payload){
 async function handleApi(req,res,u){
  if(req.method==="OPTIONS"){res.writeHead(204,cors());res.end();return true}
  if(req.method==="GET"&&u.pathname==="/api/leaderboard"){
-   json(res,200,{entries:leaderboard(Math.max(1,Math.min(100,+u.searchParams.get("limit")||30)))});return true
+   const id=safeProfileId(u.searchParams.get("id"));const limit=Math.max(1,Math.min(100,Number(u.searchParams.get("limit"))||30));json(res,200,{entries:leaderboard(limit),...(id?{personal:myRank(id)}:{})});return true
  }
  if(req.method==="GET"&&u.pathname==="/api/profile"){
    const id=safeProfileId(u.searchParams.get("id"));if(!id){json(res,400,{error:"id required"});return true}
@@ -999,4 +1001,4 @@ setInterval(()=>{
    if(room.players.filter(p=>!p.bot).every(p=>!p.connected)&&now-room.lastActive>30*60*1000)rooms.delete(room.code);
  }
 },500).unref();
-server.listen(PORT,"0.0.0.0",()=>console.log(`Partis Online V62: http://localhost:${PORT}`));
+server.listen(PORT,"0.0.0.0",()=>console.log(`Partis Online V65: http://localhost:${PORT}`));
